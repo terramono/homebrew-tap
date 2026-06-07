@@ -5,21 +5,21 @@
 class Terrox < Formula
   desc "Terraform TUI — visual resource cards with AWS ASCII icons for plan/apply/destroy"
   homepage "https://github.com/terramono/terrox"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/terramono/terrox/releases/download/v0.1.0/terrox_0.1.0_darwin_amd64.tar.gz"
-      sha256 "cfa2d1599e8ec9fc806d722af38dd3685bf38a235e1d2ff0e52b5ad14b7cf760"
+      url "https://github.com/terramono/terrox/releases/download/v0.2.0/terrox_0.2.0_darwin_amd64.tar.gz"
+      sha256 "dc4729c259d36898656b6549e4a081386238f8a21163fe6908a083576786eff7"
 
       define_method(:install) do
         bin.install "terrox"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/terramono/terrox/releases/download/v0.1.0/terrox_0.1.0_darwin_arm64.tar.gz"
-      sha256 "8e7a2339599e3605c54b320a3a485447721e9088963ddb499667ca71185da44e"
+      url "https://github.com/terramono/terrox/releases/download/v0.2.0/terrox_0.2.0_darwin_arm64.tar.gz"
+      sha256 "0273100d366267c64617d1aed2e0418ac15fd8c73dc673c8fa7a7b5f88ae4192"
 
       define_method(:install) do
         bin.install "terrox"
@@ -29,15 +29,15 @@ class Terrox < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/terramono/terrox/releases/download/v0.1.0/terrox_0.1.0_linux_amd64.tar.gz"
-      sha256 "69d7592c4d241c6504bf2e8be373b0454669c7d360e28c3302a9006393d93a30"
+      url "https://github.com/terramono/terrox/releases/download/v0.2.0/terrox_0.2.0_linux_amd64.tar.gz"
+      sha256 "18c60bd4f324933e3653a7c93232b0e929f302bcc724c5ea7f12d0e021b2bcfe"
       define_method(:install) do
         bin.install "terrox"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/terramono/terrox/releases/download/v0.1.0/terrox_0.1.0_linux_arm64.tar.gz"
-      sha256 "e17f365f57b99b9f79458400eb90daf02c42fb3e3f8e7bdc1eb7e656b2b0be7a"
+      url "https://github.com/terramono/terrox/releases/download/v0.2.0/terrox_0.2.0_linux_arm64.tar.gz"
+      sha256 "bc2f6fa736317ca03fb53043e6c98630bbcc32185b66ee6fdd6aa24b2704e5fd"
       define_method(:install) do
         bin.install "terrox"
       end
