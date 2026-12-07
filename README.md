@@ -1,33 +1,27 @@
-# terrox homebrew tap
+# Terrox for Homebrew
 
-Install [terrox](https://github.com/terramono/terrox) — a Terraform TUI with visual AWS resource cards — via Homebrew.
+Install the Terraform and OpenTofu workbench on macOS or Linux. The tap supplies binaries for Apple Silicon, Intel x86-64 and Linux ARM64.
 
-Canonical GitHub repo: **`terramono/homebrew-tap`**. This folder is a local working copy.
-
-## Install
-
-```bash
-brew tap terramono/tap https://github.com/terramono/homebrew-tap
-brew install terrox
+```sh
+brew install terramono/tap/terrox
+terrox --version
+terrox -dir ./infrastructure
 ```
 
-## Usage
+Install either Terraform or OpenTofu and configure your usual cloud credentials before running operations.
 
-```bash
-terrox                    # run in current directory (must contain .tf files)
-terrox -dir /path/to/tf   # run in specified Terraform directory
+## Build the development version
+
+The stable formula tracks the latest packaged release. Once the Rust rewrite is on the main branch, Homebrew can build that branch with Cargo. Rust builds also install Bash, fish and Zsh completions.
+
+```sh
+brew install --HEAD terramono/tap/terrox
 ```
 
-## Releasing a new version
+## Publish a release
 
-The formula in **`terramono/homebrew-tap`** is updated by [GoReleaser](https://goreleaser.com) from the main repo (`.goreleaser.yaml` `brews` section).
+Set the package version in the Terrox Cargo manifest, refresh the lockfile, and tag the corresponding main-repository commit with the matching stable tag (for example, `v0.4.0`). Pushing the tag runs the release workflow. It tests the CLI, builds the four archives, computes their SHA-256 checksums, installs the packaged release on a macOS runner, and runs a local OpenTofu plan. It then publishes the GitHub release and copies its generated formula here.
 
-1. Tag in `terramono/terrox`:
-   ```bash
-   git tag v0.x.0
-   git push origin v0.x.0
-   ```
-2. From `terramono/terrox` on that tag:
-   ```bash
-   GITHUB_TOKEN=$(gh auth token) goreleaser release --clean
-   ```
+The Terrox repository's `HOMEBREW_TAP_TOKEN` Actions secret needs contents write access to this tap. If the tap update fails after publication, fix the credential and rerun the failed job. Maintainers can also download `terrox.rb` from that GitHub release and commit it to this tap.
+
+[Terrox source and releases](https://github.com/terramono/terrox)
