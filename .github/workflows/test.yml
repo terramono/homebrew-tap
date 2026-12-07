@@ -1,0 +1,25 @@
+name: Check formula
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check formula for supported platforms
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          tap=$(brew --repository terramono/tap)
+          mkdir -p "$tap"
+          cp terrox.rb "$tap/terrox.rb"
+          ruby -c terrox.rb
+          if brew command trust >/dev/null 2>&1; then brew trust terramono/tap; fi
+          brew readall --os=all --arch=all terramono/tap
