@@ -1,27 +1,29 @@
 # Terrox for Homebrew
 
-Install the Terraform and OpenTofu workbench on macOS or Linux. The tap supplies binaries for Apple Silicon, Intel x86-64 and Linux ARM64.
+Terrox is a Terraform and OpenTofu terminal workbench. The Rust formula builds source from the private Terrox repository on macOS or Linux. Sign in to GitHub with an account that has read access. If you use GitHub CLI, `gh auth setup-git` configures Git to use that account.
 
 ```sh
+git ls-remote https://github.com/terramono/terrox.git HEAD
 brew install terramono/tap/terrox
 terrox --version
-terrox -dir ./infrastructure
+terrox demo
 ```
 
-Install either Terraform or OpenTofu and configure your usual cloud credentials before running operations.
+The Rust formula installs OpenTofu and Bash, fish and Zsh completions. The demo creates a temporary local-only module. For your own module, run `terrox --dir ./infrastructure` with your usual cloud credentials. Terrox prefers Terraform when it is also on PATH.
 
-## Build the development version
+## Release and development builds
 
-The stable formula tracks the latest packaged release. Once the Rust rewrite is on the main branch, Homebrew can build that branch with Cargo. Rust builds also install Bash, fish and Zsh completions.
+Starting with v0.4.0 the stable formula pins a Git tag and its exact revision. To build the latest main branch, run `brew install --HEAD terramono/tap/terrox`. Repository members can also download the release archives directly.
 
 ```sh
-brew install --HEAD terramono/tap/terrox
+gh release view --repo terramono/terrox
+gh release download --repo terramono/terrox --pattern '*_linux_amd64.tar.gz' --pattern checksums.txt
 ```
 
-## Publish a release
+Use `linux_arm64`, `darwin_arm64` or `darwin_amd64` in the pattern for other platforms. Compare the archive's SHA-256 digest with its entry in `checksums.txt`.
 
-Set the package version in the Terrox Cargo manifest, refresh the lockfile, and tag the corresponding main-repository commit with the matching stable tag (for example, `v0.4.0`). Pushing the tag runs the release workflow. It tests the CLI, builds the four archives, computes their SHA-256 checksums, installs the packaged release on a macOS runner, and runs a local OpenTofu plan. It then publishes the GitHub release and copies its generated formula here.
+## Update the tap
 
-The Terrox repository's `HOMEBREW_TAP_TOKEN` Actions secret needs contents write access to this tap. If the tap update fails after publication, fix the credential and rerun the failed job. Maintainers can also download `terrox.rb` from that GitHub release and commit it to this tap.
+A stable tag in the source repository triggers packaging and a macOS build and test of the source formula. The four native archives, checksums, and generated `terrox.rb` are attached to the private release. With the `HOMEBREW_TAP_TOKEN` Actions secret set to a credential with contents write access to this tap, the release job copies the formula here. Otherwise, maintainers can download the generated formula from the release and commit it here.
 
 [Terrox source and releases](https://github.com/terramono/terrox)
