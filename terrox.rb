@@ -5,9 +5,9 @@ class Terrox < Formula
   homepage "https://github.com/terramono/terrox"
   url "https://github.com/terramono/terrox.git",
       using:    :git,
-      tag:      "v0.4.0",
-      revision: "4d7d013b719ddfb053cb5ad212a63db525944566"
-  version "0.4.0"
+      tag:      "v0.5.0",
+      revision: "7e24db23de97a87df327498b3644990b437619f6"
+  version "0.5.0"
   license "MIT"
   head "https://github.com/terramono/terrox.git", branch: "main"
 
@@ -20,6 +20,15 @@ class Terrox < Formula
   end
 
   test do
-    assert_match(/terrox \d+\.\d+\.\d+/, shell_output("#{bin}/terrox --version"))
+    assert_equal "terrox #{version}", shell_output("#{bin}/terrox --version").strip unless build.head?
+    assert_operator (bash_completion/"terrox").size, :>, 0
+    assert_operator (fish_completion/"terrox.fish").size, :>, 0
+    assert_operator (zsh_completion/"_terrox").size, :>, 0
+
+    ENV["TERROX_TF_BINARY"] = (Formula["opentofu"].opt_bin/"tofu").to_s
+    (testpath/"main.tf").write('resource "terraform_data" "example" {}')
+    system bin/"terrox", "init"
+    plan = JSON.parse(shell_output("#{bin}/terrox plan --json"))
+    assert_equal 1, plan.dig("summary", "create")
   end
 end
