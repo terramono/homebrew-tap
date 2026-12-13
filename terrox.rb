@@ -5,9 +5,9 @@ class Terrox < Formula
   homepage "https://github.com/terramono/terrox"
   url "https://github.com/terramono/terrox.git",
       using:    :git,
-      tag:      "v0.5.0",
-      revision: "7e24db23de97a87df327498b3644990b437619f6"
-  version "0.5.0"
+      tag:      "v0.5.1",
+      revision: "68f4fc351629fe5358048aab4b9ff253077bafdb"
+  version "0.5.1"
   license "MIT"
   head "https://github.com/terramono/terrox.git", branch: "main"
 
